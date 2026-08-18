@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#08080A] text-[#E2E8F0] antialiased selection:bg-[#B600A8] selection:text-white scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rayan -- Web Developer, Automation & AI Agent Specialist</title>
+  
+  <!-- Google Fonts: Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Supabase JS Client SDK CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ALL-IN-ONE ULTRA PREMIUM GLASSMORPHISM STYLES -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: #08080A;
+      color: #E2E8F0;
+      font-family: 'Kanit', sans-serif;
+      overflow-x: clip;
+      width: 100%;
+    }
+    body {
+      background-color: #08080A;
+      font-family: 'Kanit', sans-serif;
+      overflow-x: clip;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Gradient Hero Typography */
+    .hero-heading {
+      background: linear-gradient(180deg, #FFFFFF 0%, #8899A6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+    }
+
+    /* Glow Accent Gradient Buttons */
+    .contact-btn {
+      background: linear-gradient(135deg, #1A0022 0%, #B600A8 45%, #7621B0 75%, #D946EF 100%);
+      box-shadow: 0 4px 20px rgba(182, 0, 168, 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .contact-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(182, 0, 168, 0.6), inset 0 2px 12px rgba(255, 255, 255, 0.5);
+      border-color: #FFFFFF;
+    }
+    .contact-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Live Project Outline Button */
+    .live-project-btn {
+      border: 1.5px solid rgba(226, 232, 240, 0.4);
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+    .live-project-btn:hover {
+      background-color: rgba(182, 0, 168, 0.2);
+      border-color: #B600A8;
+      color: #FFFFFF;
+      box-shadow: 0 0 15px rgba(182, 0, 168, 0.4);
+    }
+
+    /* Magnet Effect Container */
+    .magnet-container {
+      will-change: transform;
+      transition: transform 0.3s ease-out;
+    }
+
+    /* Fade-in Observer Animations */
+    .fade-in-element {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-in-element.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Cards */
+    .project-sticky-card {
+      position: sticky;
+      backdrop-filter: blur(16px);
+      transition: transform 0.3s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22222A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B600A8;
+    }
+
+    /* Pop-up Modals */
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+
+  <!-- IMMEDIATE GLOBAL SCRIPT FOR GUARANTEED ADMIN ACCESS -->
+  <script>
+    window.openAdminModal = function() {
+      var modal = document.getElementById('admin-modal');
+      if (!modal) return;
+      var logged = sessionStorage.getItem('rayan_admin_logged') === 'true';
+      var loginView = document.getElementById('admin-login-view');
+      var dashView = document.getElementById('admin-dashboard-view');
+      
+      if (logged) {
+        if (loginView) loginView.style.display = 'none';
+        if (dashView) {
+          dashView.style.display = 'flex';
+          dashView.classList.remove('hidden');
+        }
+        if (window.renderAdminData) window.renderAdminData();
+      } else {
+        if (loginView) loginView.style.display = 'flex';
+        if (dashView) {
+          dashView.style.display = 'none';
+          dashView.classList.add('hidden');
+        }
+      }
+      modal.style.display = 'flex';
+      modal.classList.remove('hidden');
+    };
+
+    window.closeAdminModal = function() {
+      var modal = document.getElementById('admin-modal');
+      if (modal) {
+        modal.style.display = 'none';
+        modal.classList.add('hidden');
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#08080A] font-['Kanit',sans-serif] min-h-screen text-[#E2E8F0] overflow-x-clip m-0 p-0 box-border">
+
+  <main class="w-full bg-[#08080A] min-h-screen text-[#E2E8F0] overflow-x-clip relative">
+    
+    <!-- 1. HERO SECTION -->
+    <header class="relative h-screen w-full flex flex-col justify-between overflow-x-clip bg-[#08080A] min-h-screen" style="min-height: 100vh;">
+      <!-- Navbar with Direct Admin Access Button -->
+      <nav class="flex items-center justify-between px-4 sm:px-8 md:px-12 pt-5 sm:pt-8 w-full z-20">
+        <a href="#" class="text-white font-extrabold uppercase tracking-widest text-lg sm:text-xl flex items-center gap-2.5 no-underline">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-[#B600A8] shadow-[0_0_15px_rgba(182,0,168,0.5)] flex-shrink-0">
+            <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+          </div>
+          <span>RAYAN <span class="text-[#B600A8]">.</span></span>
+        </a>
+        <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold uppercase tracking-wider">
+          <a href="#projects" class="text-[#E2E8F0]/80 hover:text-white transition-colors no-underline">Projects</a>
+          <a href="#booking" class="text-[#B600A8] font-bold hover:text-purple-400 transition-colors no-underline">Book Service</a>
+          <button onclick="window.openAdminModal()" class="bg-[#B600A8] hover:bg-purple-600 text-white px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs font-bold transition-all border border-white/30 cursor-pointer shadow-lg flex items-center gap-1.5">
+            🔒 Admin
+          </button>
+          <button onclick="openContactModal()" class="hidden sm:inline-block contact-btn px-6 py-2 rounded-full text-white cursor-pointer border-none font-medium">Contact</button>
+        </div>
+      </nav>
+
+      <!-- Massive Hero Title -->
+      <div class="w-full overflow-hidden flex justify-center items-center my-auto z-0 px-2">
+        <h1 class="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[13vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw] select-none">
+          hi, i&apos;m rayan
+        </h1>
+      </div>
+
+      <!-- Hero Vector Avatar with 3D Mouse Magnet Physics -->
+      <div id="hero-magnet" class="magnet-container absolute left-1/2 -translate-x-1/2 z-10 w-[230px] sm:w-[330px] md:w-[430px] lg:w-[500px] top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-auto">
+        <div class="relative group flex justify-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#B600A8]/40 via-purple-600/20 to-transparent rounded-full blur-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <img
+            src="rayan-avatar.jpg"
+            alt="Rayan Vector Avatar"
+            class="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.9)] max-h-[58vh] sm:max-h-[66vh] rounded-3xl"
+          />
+        </div>
+      </div>
+
+      <!-- Hero Bottom Controls -->
+      <div class="w-full px-4 sm:px-8 md:px-12 pb-6 sm:pb-10 flex items-end justify-between z-20 flex-wrap gap-4">
+        <p class="text-[#E2E8F0]/70 font-light uppercase tracking-wide leading-snug text-[clamp(0.75rem,1.2vw,1.3rem)] max-w-[160px] sm:max-w-[240px]">
+          Web Developer, Automation &amp; AI Agent Specialist
+        </p>
+
+        <button onclick="openContactModal()" class="contact-btn rounded-full font-medium uppercase tracking-widest text-white px-6 py-3 sm:px-10 sm:py-4 text-xs sm:text-sm cursor-pointer border-none flex items-center gap-2">
+          <span>Let&apos;s Talk</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DUAL MARQUEE PREVIEWS -->
+    <section id="marquee-section" class="bg-[#08080A] py-6 sm:py-10 overflow-hidden w-full border-t border-white/5">
+      <div class="flex flex-col gap-4 w-full">
+        <!-- Row 1: Moves RIGHT -->
+        <div class="overflow-hidden w-full py-1">
+          <div id="marquee-row-1" class="flex gap-4 w-max transition-transform duration-75">
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Moves LEFT -->
+        <div class="overflow-hidden w-full py-1">
+          <div id="marquee-row-2" class="flex gap-4 w-max transition-transform duration-75">
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif" class="w-full h-full object-cover" /></div>
+            <div class="w-[220px] h-[140px] sm:w-[340px] sm:h-[210px] md:w-[420px] md:h-[260px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-neutral-900"><img src="https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS SECTION (6 Live Deployed GitHub Sites) -->
+    <section id="projects" class="bg-[#08080A] border-t border-white/5 relative z-20 px-4 sm:px-8 pt-12 pb-24 w-full">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="hero-heading font-black uppercase text-center leading-none tracking-tight text-[clamp(2.8rem,11vw,150px)] select-none fade-in-element">
+          Project
+        </h2>
+        <p class="text-xs sm:text-sm uppercase tracking-widest text-[#B600A8] font-bold mt-2">Live Deployed Client Websites &amp; Demos</p>
+      </div>
+
+      <div id="projects-container" class="max-w-6xl mx-auto flex flex-col gap-8 sm:gap-10 relative">
+        
+        <!-- Project 01: VisaBridge Agency -->
+        <div class="project-sticky-card sticky top-20 sm:top-24 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">01</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Private Agency &amp; Visa Services</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">VisaBridge Agency</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/visabridge/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('01')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Project 02: Apex Dental AI -->
+        <div class="project-sticky-card sticky top-24 sm:top-28 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">02</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Healthcare &amp; Dental AI</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">Apex Dental AI</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/apex/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('02')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Project 03: FAAH E-Commerce -->
+        <div class="project-sticky-card sticky top-28 sm:top-32 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">03</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Fashion E-Commerce Store</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">FAAH E-Commerce</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/FAAH/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('03')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Project 04: Apex Real Estate -->
+        <div class="project-sticky-card sticky top-32 sm:top-36 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">04</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Luxury Real Estate Showcase</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">Apex Real Estate</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/REALSTATE/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('04')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Project 05: Glow Salon & Spa -->
+        <div class="project-sticky-card sticky top-36 sm:top-40 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">05</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Beauty &amp; Salon Spa</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">Glow Salon &amp; Spa</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/salon/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('05')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <!-- Project 06: Apex Construction -->
+        <div class="project-sticky-card sticky top-40 sm:top-44 w-full bg-[#0C0C10]/95 border-2 border-white/20 rounded-[24px] sm:rounded-[40px] p-5 sm:p-8 flex flex-col justify-between shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="hero-heading font-black text-4xl sm:text-6xl leading-none">06</span>
+              <div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#B600A8] block font-semibold">Construction &amp; Architectural Services</span>
+                <h3 class="text-lg sm:text-2xl font-medium uppercase tracking-tight text-white">Apex Construction</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
+              <a href="https://mr-rayankhan786.github.io/Apex-Construction/" target="_blank" rel="noopener noreferrer" class="contact-btn rounded-full px-5 py-2.5 uppercase tracking-widest text-xs font-medium text-white no-underline flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i> Live Site
+              </a>
+              <button onclick="openProjectModal('06')" class="live-project-btn rounded-full px-4 py-2.5 uppercase tracking-widest text-xs font-medium cursor-pointer">Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto pt-4 max-h-[460px]">
+            <div class="md:col-span-5 flex flex-col gap-3 justify-between">
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[110px] md:h-[190px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 h-[120px] md:h-[220px]"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+            </div>
+            <div class="md:col-span-7 rounded-2xl overflow-hidden border border-white/10 h-[160px] md:h-full"><img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. SERVICE BOOKING SECTION WITH LIVE SUPABASE CONNECTIVITY & CONFIRMATION MODAL -->
+    <section id="booking" class="w-full bg-[#0A0A0E] border-t border-b border-white/10 px-4 sm:px-8 md:px-12 py-20 relative z-20">
+      <div class="max-w-4xl mx-auto flex flex-col items-center">
+        <div class="text-center mb-10">
+          <span class="text-xs uppercase tracking-widest text-[#B600A8] font-bold block mb-2">Automated Calendar &amp; Supabase Dispatch</span>
+          <h2 class="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">Book Appointment</h2>
+          <p class="text-xs sm:text-sm text-[#E2E8F0]/70 max-w-lg mx-auto mt-2">Schedule a custom web development, Shopify store build, or AI voice agent consultation. Live connected to Supabase Database.</p>
+        </div>
+
+        <div class="w-full bg-[#121218] border border-white/15 rounded-[30px] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+          
+          <!-- Interactive Booking Form -->
+          <form id="service-booking-form" class="flex flex-col gap-5">
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Select Service</label>
+              <select id="book-service" class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white focus:outline-none focus:border-[#B600A8] text-sm">
+                <option value="Full-Stack Web & E-Commerce Site">Full-Stack Web &amp; E-Commerce Site</option>
+                <option value="Custom Shopify Theme & App Build">Custom Shopify Theme &amp; App Build</option>
+                <option value="AI Voice Agent (Retell AI / Vapi)">AI Voice Agent (Retell AI / Vapi)</option>
+                <option value="n8n / Make Workflow Automation">n8n / Make Workflow Automation</option>
+                <option value="Multi-Tenant SaaS Development">Multi-Tenant SaaS Development</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Preferred Date</label>
+                <input id="book-date" type="date" required class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white focus:outline-none focus:border-[#B600A8] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Time Slot</label>
+                <select id="book-slot" class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white focus:outline-none focus:border-[#B600A8] text-sm">
+                  <option value="10:00 AM PKT">10:00 AM PKT</option>
+                  <option value="02:00 PM PKT">02:00 PM PKT</option>
+                  <option value="06:00 PM PKT">06:00 PM PKT</option>
+                  <option value="10:00 PM PKT">10:00 PM PKT</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Full Name</label>
+                <input id="book-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-[#B600A8] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Email Address</label>
+                <input id="book-email" type="email" required placeholder="john@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-[#B600A8] text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-2 font-medium">Phone / WhatsApp</label>
+              <input id="book-phone" type="tel" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-3.5 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-[#B600A8] text-sm" />
+            </div>
+
+            <button type="submit" class="contact-btn w-full py-4 rounded-full font-medium uppercase tracking-widest text-white cursor-pointer mt-3 border-none text-sm sm:text-base flex items-center justify-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5"></i> Book Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer id="contact" class="w-full bg-[#08080A] border-t border-white/10 px-6 sm:px-12 py-16 text-[#E2E8F0] relative z-20">
+      <div class="max-w-6xl mx-auto flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/10">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-[#B600A8] font-bold block mb-2">Ready to elevate your brand?</span>
+            <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">Let&apos;s Build Something Incredible.</h2>
+          </div>
+          <button onclick="openContactModal()" class="contact-btn rounded-full px-8 py-4 uppercase tracking-widest text-sm font-medium text-white cursor-pointer border-none">Start A Project</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 py-2">
+          <div class="sm:col-span-2 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#B600A8] shadow-md flex-shrink-0">
+                <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+              </div>
+              <h3 class="text-xl font-bold uppercase tracking-tight text-white">Rayan Khan</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-light leading-relaxed text-[#E2E8F0]/70 max-w-md">Freelance Web Developer, Automation Engineer &amp; AI Agent Specialist based in Multan, Pakistan. Building high-conversion websites, Shopify/WordPress e-commerce, and voice/chat AI agents worldwide.</p>
+            <div class="flex items-center gap-2 text-xs text-[#E2E8F0]/50 uppercase tracking-widest mt-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#B600A8]"></i> Multan, Punjab, Pakistan
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h4 class="text-xs uppercase tracking-widest font-bold text-white/50">Navigation</h4>
+            <ul class="flex flex-col gap-2 text-xs sm:text-sm text-[#E2E8F0]/80 font-medium list-none p-0">
+              <li><a href="#projects" class="hover:text-[#B600A8] transition-colors no-underline text-[#E2E8F0]">Featured Projects</a></li>
+              <li><a href="#booking" class="hover:text-[#B600A8] transition-colors no-underline text-[#E2E8F0]">Book Appointment</a></li>
+              <li><button onclick="window.openAdminModal()" class="text-left hover:text-[#B600A8] transition-colors text-white/50 text-xs bg-transparent border-none cursor-pointer p-0 font-bold uppercase tracking-wider flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-[#B600A8]"></i> Admin Access</button></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h4 class="text-xs uppercase tracking-widest font-bold text-white/50">Direct Contact</h4>
+            <div class="flex flex-col gap-2 text-xs sm:text-sm text-[#E2E8F0]/80">
+              <a href="https://wa.me/923200671802" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-2 no-underline text-[#E2E8F0]">
+                <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i> 0320-0671802
+              </a>
+              <a href="mailto:ranarayan9615@gmail.com" class="hover:text-purple-400 transition-colors flex items-center gap-2 truncate no-underline text-[#E2E8F0]">
+                <i data-lucide="mail" class="w-4 h-4 text-purple-400"></i> ranarayan9615@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/10 flex items-center justify-between text-xs text-[#E2E8F0]/50 uppercase tracking-widest flex-wrap gap-4">
+          <p>&copy; 2026 Rayan Khan. All Rights Reserved.</p>
+          <a href="#" class="flex items-center gap-2 hover:text-[#B600A8] transition-colors no-underline text-[#E2E8F0]">Back To Top <i data-lucide="arrow-up" class="w-4 h-4 text-[#B600A8]"></i></a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- LIVE BOOKING CONFIRMATION POPUP MODAL -->
+  <div id="booking-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md">
+    <div class="relative w-full max-w-xl bg-[#121218] border-2 border-emerald-500 rounded-[30px] p-6 sm:p-8 text-[#E2E8F0] shadow-2xl modal-animate flex flex-col gap-6">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-emerald-400 flex-shrink-0 shadow-md">
+            <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">Booking Confirm Ho Gai Hai!</h2>
+            <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Saved To Supabase DB &amp; Calendar</p>
+          </div>
+        </div>
+        <button id="close-confirm-modal" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white transition-colors cursor-pointer border-none">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Table of Confirmed Details -->
+      <div class="bg-[#08080A] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 font-mono text-xs">
+        <div class="flex justify-between items-center pb-2 border-b border-white/5">
+          <span class="text-white/50 uppercase">Database Ref ID:</span>
+          <span id="modal-db-id" class="text-emerald-400 font-bold"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-white/5">
+          <span class="text-white/50 uppercase">Client Name:</span>
+          <span id="modal-client-name" class="text-white font-semibold font-sans"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-white/5">
+          <span class="text-white/50 uppercase">Email Address:</span>
+          <span id="modal-client-email" class="text-purple-300"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-white/5">
+          <span class="text-white/50 uppercase">Phone / WhatsApp:</span>
+          <span id="modal-client-phone" class="text-emerald-300"></span>
+        </div>
+        <div class="flex justify-between items-center pb-2 border-b border-white/5">
+          <span class="text-white/50 uppercase">Service Booked:</span>
+          <span id="modal-service" class="text-[#B600A8] font-bold font-sans"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-white/50 uppercase">Date &amp; Time Slot:</span>
+          <span id="modal-datetime" class="text-white font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 flex-wrap pt-2">
+        <a id="modal-dispatch-btn" href="#" target="_blank" class="contact-btn flex-grow py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white no-underline text-center flex items-center justify-center gap-2">
+          <i data-lucide="message-square" class="w-4 h-4"></i> Dispatch via WhatsApp
+        </a>
+        <button id="modal-done-btn" class="live-project-btn px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECRET ADMIN DASHBOARD MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl bg-[#121218] border border-white/20 rounded-[30px] p-6 sm:p-8 text-[#E2E8F0] shadow-2xl modal-animate max-h-[92vh] overflow-y-auto">
+      
+      <!-- Login View -->
+      <div id="admin-login-view" class="flex flex-col gap-6 max-w-md mx-auto py-8">
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#B600A8] mx-auto mb-3 shadow-lg">
+            <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+          </div>
+          <h2 class="text-2xl font-black uppercase text-white tracking-tight">Admin Secret Login</h2>
+          <p class="text-xs uppercase tracking-widest text-[#B600A8] font-semibold mt-1">Authorized Owner Access</p>
+        </div>
+
+        <form id="admin-login-form" class="flex flex-col gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-white/70 mb-1.5 font-medium">Admin Email</label>
+            <input id="admin-email-input" type="email" required placeholder="ranarayan9615@gmail.com" class="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/20 focus:outline-none focus:border-[#B600A8] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-white/70 mb-1.5 font-medium">Password</label>
+            <input id="admin-password-input" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/20 focus:outline-none focus:border-[#B600A8] text-sm" />
+          </div>
+          <div id="admin-login-error" class="hidden text-xs text-red-400 font-semibold text-center">Invalid Email or Password!</div>
+          <button type="submit" class="contact-btn w-full py-3.5 rounded-full font-medium uppercase tracking-widest text-white cursor-pointer border-none text-sm mt-2">Login To Dashboard</button>
+        </form>
+        <button onclick="window.closeAdminModal()" class="text-xs text-white/50 hover:text-white uppercase tracking-widest text-center bg-transparent border-none cursor-pointer">Cancel</button>
+      </div>
+
+      <!-- Dashboard View (Shown after login) -->
+      <div id="admin-dashboard-view" class="hidden flex-col gap-6">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10 flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#B600A8]">
+              <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">Rayan Khan Panel</h2>
+              <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Authenticated Admin</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="adminLogout()" class="live-project-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">Logout</button>
+            <button onclick="window.closeAdminModal()" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white transition-colors cursor-pointer border-none"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+
+        <!-- Dashboard Sub-Tabs -->
+        <div class="flex items-center gap-3 border-b border-white/10 pb-3 flex-wrap">
+          <button onclick="switchAdminTab('bookings')" id="tab-btn-bookings" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#B600A8] text-white border-none cursor-pointer">Bookings (<span id="count-bookings">0</span>)</button>
+          <button onclick="switchAdminTab('inquiries')" id="tab-btn-inquiries" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-white border-none cursor-pointer">Inquiries (<span id="count-inquiries">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Bookings List -->
+        <div id="admin-tab-bookings" class="flex flex-col gap-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">All Recieved Appointments</h3>
+          <div id="admin-bookings-list" class="flex flex-col gap-3 max-h-[50vh] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Contact Inquiries List -->
+        <div id="admin-tab-inquiries" class="hidden flex-col gap-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Contact Form Inquiries</h3>
+          <div id="admin-inquiries-list" class="flex flex-col gap-3 max-h-[50vh] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LIVE PREVIEW MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-[#121218] border border-white/20 rounded-[30px] p-6 sm:p-8 text-[#E2E8F0] shadow-2xl modal-animate my-auto max-h-[92vh] overflow-y-auto">
+      <button id="close-project-modal" class="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/15 text-white transition-colors cursor-pointer border-none z-10">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div id="project-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT QUICK MODAL -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl bg-[#121218] border border-white/20 rounded-[30px] p-6 sm:p-8 text-[#E2E8F0] shadow-2xl modal-animate">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#B600A8] flex-shrink-0">
+            <img src="rayan-avatar.jpg" alt="Rayan Avatar" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase text-white tracking-tight">Get In Touch</h2>
+            <p class="text-xs uppercase tracking-widest text-[#B600A8] font-semibold">Rayan Khan -- Digital Specialist</p>
+          </div>
+        </div>
+        <button id="close-contact-modal" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white transition-colors cursor-pointer border-none">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://wa.me/923200671802" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 no-underline text-xs font-semibold uppercase tracking-wider">
+            <i data-lucide="message-square" class="w-5 h-5 text-emerald-400"></i>
+            <span>WhatsApp: 0320-0671802</span>
+          </a>
+          <a href="mailto:ranarayan9615@gmail.com" class="flex items-center gap-3 p-3.5 rounded-2xl bg-purple-950/40 border border-purple-500/40 text-purple-300 no-underline text-xs font-semibold uppercase tracking-wider truncate">
+            <i data-lucide="mail" class="w-5 h-5 text-purple-400"></i>
+            <span class="truncate">ranarayan9615@gmail.com</span>
+          </a>
+        </div>
+
+        <form id="contact-form" class="flex flex-col gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-1.5 font-medium">Your Name</label>
+            <input id="form-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-[#B600A8] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-1.5 font-medium">Email Address</label>
+            <input id="form-email" type="text" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-[#B600A8] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-[#E2E8F0]/70 mb-1.5 font-medium">Service Needed</label>
+            <select id="form-service" class="w-full px-4 py-3 rounded-2xl bg-[#08080A] border border-white/15 text-white focus:outline-none focus:border-[#B600A8] text-sm">
+              <option value="Web & E-Commerce Development">Web &amp; E-Commerce Development</option>
+              <option value="Shopify Storefront & Theme Build">Shopify Storefront &amp; Theme Build</option>
+              <option value="AI Voice & Chat Agents (Retell / Vapi)">AI Voice &amp; Chat Agents (Retell / Vapi)</option>
+              <option value="Workflow Automation (n8n / Make)">Workflow Automation (n8n / Make)</option>
+              <option value="Custom SaaS Platform">Custom SaaS Platform</option>
+            </select>
+          </div>
+          <button type="submit" class="contact-btn w-full py-4 rounded-full font-medium uppercase tracking-widest text-white cursor-pointer mt-2 border-none text-sm">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL MAIN JAVASCRIPT LOGIC -->
+  <script>
+    // EXACT SUPABASE PROJECT CREDENTIALS (PROJECT REF: mkvaidlusdnzimyyarph)
+    const SUPABASE_PROJECT_REF = 'mkvaidlusdnzimyyarph';
+    const SUPABASE_URL = 'https://mkvaidlusdnzimyyarph.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_1IYJYpzXHDD1mb0Zu6TL-g_VjmHNehY';
+
+    var supabaseClient = null;
+    if (window.supabase && window.supabase.createClient) {
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        console.log('Supabase initialized with URL:', SUPABASE_URL);
+      } catch (e) {
+        console.warn('Supabase init warning:', e);
+      }
+    }
+
+    // Helper for direct Supabase REST API insert (100% fail-proof fallback)
+    function directSupabaseInsert(tableName, payload) {
+      fetch(SUPABASE_URL + '/rest/v1/' + tableName, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => console.log('Direct Supabase REST insert status:', res.status))
+      .catch(err => console.warn('Direct Supabase REST error:', err));
+    }
+
+    // Storage arrays
+    var localBookings = JSON.parse(localStorage.getItem('rayan_bookings') || '[]');
+    var localInquiries = JSON.parse(localStorage.getItem('rayan_inquiries') || '[]');
+
+    window.adminLogout = function() {
+      sessionStorage.removeItem('rayan_admin_logged');
+      var loginView = document.getElementById('admin-login-view');
+      var dashView = document.getElementById('admin-dashboard-view');
+      if (dashView) {
+        dashView.style.display = 'none';
+        dashView.classList.add('hidden');
+      }
+      if (loginView) loginView.style.display = 'flex';
+    };
+
+    window.switchAdminTab = function(tabName) {
+      var tabBookings = document.getElementById('admin-tab-bookings');
+      var tabInquiries = document.getElementById('admin-tab-inquiries');
+
+      var btnBookings = document.getElementById('tab-btn-bookings');
+      var btnInquiries = document.getElementById('tab-btn-inquiries');
+
+      if (tabBookings) { tabBookings.style.display = 'none'; tabBookings.classList.add('hidden'); }
+      if (tabInquiries) { tabInquiries.style.display = 'none'; tabInquiries.classList.add('hidden'); }
+
+      if (btnBookings) btnBookings.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-white border-none cursor-pointer';
+      if (btnInquiries) btnInquiries.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-white border-none cursor-pointer';
+
+      if (tabName === 'bookings' && tabBookings && btnBookings) {
+        tabBookings.style.display = 'flex';
+        tabBookings.classList.remove('hidden');
+        btnBookings.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#B600A8] text-white border-none cursor-pointer';
+      } else if (tabName === 'inquiries' && tabInquiries && btnInquiries) {
+        tabInquiries.style.display = 'flex';
+        tabInquiries.classList.remove('hidden');
+        btnInquiries.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#B600A8] text-white border-none cursor-pointer';
+      }
+    };
+
+    window.renderAdminData = function() {
+      var bookingsList = document.getElementById('admin-bookings-list');
+      var inquiriesList = document.getElementById('admin-inquiries-list');
+      var countBookings = document.getElementById('count-bookings');
+      var countInquiries = document.getElementById('count-inquiries');
+
+      if (countBookings) countBookings.textContent = localBookings.length;
+      if (countInquiries) countInquiries.textContent = localInquiries.length;
+
+      if (bookingsList) {
+        if (localBookings.length === 0) {
+          bookingsList.innerHTML = '<p class="text-xs text-white/50 py-4 text-center">No bookings received yet.</p>';
+        } else {
+          bookingsList.innerHTML = localBookings.map(function(b) {
+            return `
+              <div class="bg-[#08080A] border border-white/10 rounded-2xl p-4 flex flex-col gap-2 font-mono text-xs">
+                <div class="flex items-center justify-between text-emerald-400 font-bold border-b border-white/5 pb-2">
+                  <span>${b.id} &bull; ${b.service_name}</span>
+                  <span class="text-[10px] text-white/40">${b.timestamp || ''}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-white/80 font-sans">
+                  <div><strong>Client Name:</strong> ${b.client_name}</div>
+                  <div><strong>Email:</strong> ${b.client_email}</div>
+                  <div><strong>Phone:</strong> ${b.client_phone}</div>
+                  <div><strong>Schedule:</strong> ${b.booking_date} (${b.time_slot})</div>
+                </div>
+                <div class="pt-2 border-t border-white/5 flex justify-end">
+                  <a href="https://wa.me/${(b.client_phone || '').replace(/[^0-9]/g, '')}" target="_blank" class="text-[11px] text-emerald-400 font-bold uppercase tracking-widest hover:underline flex items-center gap-1">
+                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Reply via WhatsApp
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      if (inquiriesList) {
+        if (localInquiries.length === 0) {
+          inquiriesList.innerHTML = '<p class="text-xs text-white/50 py-4 text-center">No inquiries received yet.</p>';
+        } else {
+          inquiriesList.innerHTML = localInquiries.map(function(inq) {
+            return `
+              <div class="bg-[#08080A] border border-white/10 rounded-2xl p-4 flex flex-col gap-2 font-mono text-xs">
+                <div class="flex items-center justify-between text-purple-400 font-bold border-b border-white/5 pb-2">
+                  <span>${inq.id} &bull; ${inq.service_needed}</span>
+                  <span class="text-[10px] text-white/40">${inq.timestamp || ''}</span>
+                </div>
+                <div class="text-white/80 font-sans">
+                  <div><strong>Name:</strong> ${inq.client_name} &bull; <strong>Email:</strong> ${inq.client_email}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide) window.lucide.createIcons();
+
+      // Magnet Cursor Tracking for Hero Portrait
+      const magnetTarget = document.getElementById('hero-magnet');
+      if (magnetTarget) {
+        const padding = 150;
+        const strength = 3;
+        let isHovered = false;
+
+        window.addEventListener('mousemove', function(e) {
+          const rect = magnetTarget.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          const distanceX = e.clientX - centerX;
+          const distanceY = e.clientY - centerY;
+          const distance = Math.hypot(distanceX, distanceY);
+          const maxDistance = Math.max(rect.width, rect.height) / 2 + padding;
+
+          if (distance < maxDistance) {
+            isHovered = true;
+            magnetTarget.style.transform = `translate3d(${distanceX / strength}px, ${distanceY / strength}px, 0px)`;
+          } else if (isHovered) {
+            isHovered = false;
+            magnetTarget.style.transform = 'translate3d(0px, 0px, 0px)';
+          }
+        });
+      }
+
+      // Marquee Scroll Animation
+      const marqueeSection = document.getElementById('marquee-section');
+      const marqueeRow1 = document.getElementById('marquee-row-1');
+      const marqueeRow2 = document.getElementById('marquee-row-2');
+
+      const updateMarquee = function() {
+        if (!marqueeSection || !marqueeRow1 || !marqueeRow2) return;
+        const rect = marqueeSection.getBoundingClientRect();
+        const sectionTop = window.scrollY + rect.top;
+        const offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+
+        marqueeRow1.style.transform = `translateX(${offset - 200}px)`;
+        marqueeRow2.style.transform = `translateX(${-(offset - 200)}px)`;
+      };
+
+      window.addEventListener('scroll', updateMarquee, { passive: true });
+      updateMarquee();
+
+      // Intersection Observer Fade-in
+      const fadeElements = document.querySelectorAll('.fade-in-element');
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      fadeElements.forEach(function(el) { observer.observe(el); });
+
+      // 6 Deployed GitHub Pages Projects Data for Modal Previews
+      const modalProjectsData = {
+        '01': {
+          title: 'VisaBridge Agency',
+          category: 'Private Agency & Visa Services',
+          liveUrl: 'https://mr-rayankhan786.github.io/visabridge/',
+          githubUrl: 'https://github.com/mr-rayankhan786/visabridge',
+          description: 'A full-stack travel & visa private agency web platform live on GitHub Pages. Features live visa requirement calculators, tour package booking engines, document submission portals, and automated WhatsApp status notifications.',
+          products: [
+            { name: 'Schengen Business Visa Consultation', price: '$299', tag: 'Fast Track', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85' },
+            { name: 'Dubai VIP Tourist Package & Hotel', price: '$1,499', tag: 'Popular Package', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85' },
+            { name: 'UK Student & Work Visa Processing', price: '$650', tag: 'Verified Success', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85' }
+          ]
+        },
+        '02': {
+          title: 'Apex Dental AI',
+          category: 'Healthcare & Dental AI',
+          liveUrl: 'https://mr-rayankhan786.github.io/apex/',
+          githubUrl: 'https://github.com/mr-rayankhan786/lumateeth',
+          description: 'Modern dental practice website live on GitHub Pages combined with an intelligent voice agent powered by Vapi/Retell AI. Patients can call 24/7 to inquire about dental treatments or automatically schedule appointments.',
+          products: [
+            { name: 'LumaTeeth Pro Whitening Kit', price: '$129.00', tag: 'Best Seller', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85' },
+            { name: 'In-Clinic Laser Teeth Whitening', price: '$299.00', tag: 'In-Office Care', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85' },
+            { name: 'Invisible Clear Aligners Package', price: '$1,800.00', tag: 'Special Offer', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85' }
+          ]
+        },
+        '03': {
+          title: 'FAAH E-Commerce',
+          category: 'Fashion E-Commerce Store',
+          liveUrl: 'https://mr-rayankhan786.github.io/FAAH/',
+          githubUrl: 'https://github.com/mr-rayankhan786/Glow',
+          description: 'Custom e-commerce storefront live on GitHub Pages. Engineered for sub-second mobile page loads, dynamic product catalogs, size guides, and instant slide-out cart upsells.',
+          products: [
+            { name: 'FAAH Premium Silk Shirt', price: '$85.00', tag: 'Top Rated', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85' },
+            { name: 'Minimalist Leather Jacket', price: '$240.00', tag: 'Trending', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85' },
+            { name: 'Designer Gold Accent Sunglasses', price: '$120.00', tag: 'Limited', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85' }
+          ]
+        },
+        '04': {
+          title: 'Apex Real Estate',
+          category: 'Luxury Real Estate Showcase',
+          liveUrl: 'https://mr-rayankhan786.github.io/REALSTATE/',
+          githubUrl: 'https://github.com/mr-rayankhan786/REALSTATE',
+          description: 'Luxury property listing web application live on GitHub Pages featuring interactive 3D virtual walkthroughs, filterable neighborhood search, mortgage interest calculators, and instant broker booking.',
+          products: [
+            { name: 'Waterfront Modern Villa 5-Bed', price: '$2,450,000', tag: 'Featured Listing', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85' },
+            { name: 'Downtown Penthouse Sky Suite', price: '$1,890,000', tag: 'Virtual Tour 3D', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85' },
+            { name: 'Suburban Luxury Estate & Pool', price: '$1,200,000', tag: 'Just Listed', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85' }
+          ]
+        },
+        '05': {
+          title: 'Glow Salon & Spa',
+          category: 'Beauty & Salon Spa',
+          liveUrl: 'https://mr-rayankhan786.github.io/salon/',
+          githubUrl: 'https://github.com/mr-rayankhan786/Glow',
+          description: 'Elegant website live on GitHub Pages combining online spa service bookings with an e-commerce skincare product store. Features interactive treatment menus, stylist selectors, and booking calendars.',
+          products: [
+            { name: 'Botanical Radiance Facial Treatment', price: '$95.00', tag: 'Top Rated', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85' },
+            { name: '24K Gold Hydra Spa Package', price: '$150.00', tag: 'Luxury Care', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85' },
+            { name: 'Organic Collagen Hair Spa', price: '$75.00', tag: 'Organic', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85' }
+          ]
+        },
+        '06': {
+          title: 'Apex Construction',
+          category: 'Construction & Architectural Services',
+          liveUrl: 'https://mr-rayankhan786.github.io/Apex-Construction/',
+          githubUrl: 'https://github.com/mr-rayankhan786/Construction',
+          description: 'Comprehensive construction company portal live on GitHub Pages showcasing architectural project portfolios, blueprint downloads, cost estimators, and heavy machinery scheduling.',
+          products: [
+            { name: 'Commercial Building Renovation', price: 'Custom Quote', tag: 'Turnkey Project', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85' },
+            { name: 'Custom Villa Structural Framing', price: '$45,000+', tag: 'Engineering', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85' },
+            { name: 'Architectural Blueprint Design', price: '$2,500', tag: '3D Render CAD', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85' }
+          ]
+        }
+      };
+
+      const projectModal = document.getElementById('project-modal');
+      const projectModalContent = document.getElementById('project-modal-content');
+      const closeProjectModalBtn = document.getElementById('close-project-modal');
+
+      window.openProjectModal = function(id) {
+        const data = modalProjectsData[id];
+        if (!data || !projectModal || !projectModalContent) return;
+
+        projectModalContent.innerHTML = `
+          <div class="w-full bg-[#1e1e24] rounded-t-2xl px-4 py-3 flex items-center justify-between border-b border-white/10 mb-4 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+            </div>
+            <div class="bg-[#121218] text-xs text-[#E2E8F0]/90 px-4 py-1.5 rounded-full border border-white/10 font-mono truncate max-w-xs sm:max-w-md">
+              <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline text-emerald-400 truncate">${data.liveUrl}</a>
+            </div>
+            <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 font-bold uppercase tracking-widest bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/40 no-underline flex items-center gap-1">
+              <span>Open Site</span> <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <div class="pb-4 border-b border-white/10">
+            <span class="px-3 py-0.5 text-xs font-semibold uppercase tracking-widest bg-[#B600A8]/20 border border-[#B600A8]/50 text-[#B600A8] rounded-full inline-block mb-2">${data.category}</span>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase text-white tracking-tight">${data.title}</h2>
+            <p class="text-xs sm:text-sm text-[#E2E8F0]/80 mt-1">${data.description}</p>
+          </div>
+
+          <div class="py-6 flex flex-col gap-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-[#B600A8]"></i> Featured Products &amp; Services
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${(data.products || []).map(function(prod) { return `
+                <div class="bg-[#08080A] border border-white/10 rounded-2xl p-3 flex flex-col justify-between group">
+                  <div class="relative w-full h-32 rounded-xl overflow-hidden mb-2 border border-white/5">
+                    <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute top-2 left-2 text-[10px] uppercase font-bold bg-[#B600A8] text-white px-2 py-0.5 rounded-full">${prod.tag || 'Service'}</span>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span class="text-xs text-emerald-400 font-bold">${prod.price || '$0.00'}</span>
+                    <h4 class="text-xs font-semibold text-white leading-snug line-clamp-2">${prod.name}</h4>
+                  </div>
+                </div>
+              `; }).join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
+            <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 font-semibold flex items-center gap-1.5 hover:underline">
+              <i data-lucide="globe" class="w-4 h-4"></i> Live Deployed Site
+            </a>
+            ${data.githubUrl ? `<a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-purple-400 font-semibold flex items-center gap-1.5 hover:underline"><i data-lucide="github" class="w-4 h-4"></i> View Source Code</a>` : ''}
+          </div>
+        `;
+
+        if (window.lucide) window.lucide.createIcons();
+        projectModal.style.display = 'flex';
+        projectModal.classList.remove('hidden');
+      };
+
+      if (closeProjectModalBtn) {
+        closeProjectModalBtn.addEventListener('click', function() {
+          projectModal.style.display = 'none';
+          projectModal.classList.add('hidden');
+        });
+      }
+
+      // BOOKING FORM HANDLER
+      const serviceBookingForm = document.getElementById('service-booking-form');
+      const bookingConfirmModal = document.getElementById('booking-confirm-modal');
+      const closeConfirmModalBtn = document.getElementById('close-confirm-modal');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+
+      const modalDbId = document.getElementById('modal-db-id');
+      const modalClientName = document.getElementById('modal-client-name');
+      const modalClientEmail = document.getElementById('modal-client-email');
+      const modalClientPhone = document.getElementById('modal-client-phone');
+      const modalService = document.getElementById('modal-service');
+      const modalDatetime = document.getElementById('modal-datetime');
+      const modalDispatchBtn = document.getElementById('modal-dispatch-btn');
+
+      if (serviceBookingForm) {
+        serviceBookingForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const service = document.getElementById('book-service').value;
+          const date = document.getElementById('book-date').value;
+          const slot = document.getElementById('book-slot').value;
+          const name = document.getElementById('book-name').value;
+          const email = document.getElementById('book-email').value;
+          const phone = document.getElementById('book-phone').value;
+
+          const refId = 'BK-' + Math.floor(100000 + Math.random() * 900000);
+          const bookingObj = {
+            id: refId,
+            client_name: name,
+            client_email: email,
+            client_phone: phone,
+            service_name: service,
+            booking_date: date,
+            time_slot: slot,
+            timestamp: new Date().toLocaleString()
+          };
+
+          // 1. Save to Local Admin Store
+          localBookings.unshift(bookingObj);
+          localStorage.setItem('rayan_bookings', JSON.stringify(localBookings));
+
+          // 2. Save to Supabase DB via SDK
+          const supabasePayload = {
+            service_name: service,
+            booking_date: date,
+            time_slot: slot,
+            client_name: name,
+            client_email: email,
+            client_phone: phone
+          };
+
+          if (supabaseClient) {
+            try {
+              supabaseClient
+                .from('bookings')
+                .insert([supabasePayload])
+                .then(function(res) { console.log('Supabase Insert Result:', res); })
+                .catch(function(err) { console.warn('Supabase Insert Catch:', err); });
+            } catch (err) {
+              console.warn('Supabase Exception:', err);
+            }
+          }
+
+          // 3. Save via Direct REST API Fallback
+          directSupabaseInsert('bookings', supabasePayload);
+
+          // 4. Direct WhatsApp Link
+          const waMsg = `Hi Rayan! I want to book a service consultation:
+*Ref ID:* ${refId}
+*Service:* ${service}
+*Date:* ${date} (${slot})
+*Name:* ${name}
+*Email:* ${email}
+*Phone:* ${phone}`;
+          const targetDispatchUrl = `https://wa.me/923200671802?text=${encodeURIComponent(waMsg)}`;
+
+          // Populate Confirmation Popup Details
+          if (modalDbId) modalDbId.textContent = refId;
+          if (modalClientName) modalClientName.textContent = name;
+          if (modalClientEmail) modalClientEmail.textContent = email;
+          if (modalClientPhone) modalClientPhone.textContent = phone;
+          if (modalService) modalService.textContent = service;
+          if (modalDatetime) modalDatetime.textContent = `${date} at ${slot}`;
+          if (modalDispatchBtn) modalDispatchBtn.href = targetDispatchUrl;
+
+          if (window.lucide) window.lucide.createIcons();
+
+          // Show Popup Modal
+          if (bookingConfirmModal) {
+            bookingConfirmModal.style.display = 'flex';
+            bookingConfirmModal.classList.remove('hidden');
+          }
+
+          // Reset Form
+          serviceBookingForm.reset();
+
+          // Launch WhatsApp dispatch
+          window.open(targetDispatchUrl, '_blank');
+        });
+      }
+
+      if (closeConfirmModalBtn) {
+        closeConfirmModalBtn.addEventListener('click', function() {
+          if (bookingConfirmModal) {
+            bookingConfirmModal.style.display = 'none';
+            bookingConfirmModal.classList.add('hidden');
+          }
+        });
+      }
+      if (modalDoneBtn) {
+        modalDoneBtn.addEventListener('click', function() {
+          if (bookingConfirmModal) {
+            bookingConfirmModal.style.display = 'none';
+            bookingConfirmModal.classList.add('hidden');
+          }
+        });
+      }
+
+      // Contact Form
+      const contactModal = document.getElementById('contact-modal');
+      const closeContactModalBtn = document.getElementById('close-contact-modal');
+      const contactForm = document.getElementById('contact-form');
+
+      window.openContactModal = function() {
+        if (contactModal) {
+          contactModal.style.display = 'flex';
+          contactModal.classList.remove('hidden');
+        }
+      };
+
+      if (closeContactModalBtn) {
+        closeContactModalBtn.addEventListener('click', function() {
+          if (contactModal) {
+            contactModal.style.display = 'none';
+            contactModal.classList.add('hidden');
+          }
+        });
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('form-name').value;
+          const email = document.getElementById('form-email').value;
+          const service = document.getElementById('form-service').value;
+
+          const inquiryObj = {
+            id: 'INQ-' + Math.floor(1000 + Math.random() * 9000),
+            client_name: name,
+            client_email: email,
+            service_needed: service,
+            timestamp: new Date().toLocaleString()
+          };
+
+          localInquiries.unshift(inquiryObj);
+          localStorage.setItem('rayan_inquiries', JSON.stringify(localInquiries));
+
+          const inqPayload = { client_name: name, client_email: email, service_needed: service };
+          if (supabaseClient) {
+            try { supabaseClient.from('contact_inquiries').insert([inqPayload]).then().catch(); } catch(e){}
+          }
+          directSupabaseInsert('contact_inquiries', inqPayload);
+
+          alert(`Thank you ${name}! Your inquiry for ${service} has been received.`);
+          if (contactModal) {
+            contactModal.style.display = 'none';
+            contactModal.classList.add('hidden');
+          }
+          contactForm.reset();
+        });
+      }
+
+      // Admin Login Form
+      const adminLoginForm = document.getElementById('admin-login-form');
+      const adminLoginError = document.getElementById('admin-login-error');
+
+      if (adminLoginForm) {
+        adminLoginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('admin-email-input').value.trim();
+          const password = document.getElementById('admin-password-input').value.trim();
+
+          if (email === 'ranarayan9615@gmail.com' && password === '000()()()') {
+            sessionStorage.setItem('rayan_admin_logged', 'true');
+            if (adminLoginError) adminLoginError.style.display = 'none';
+            window.openAdminModal();
+          } else {
+            if (adminLoginError) {
+              adminLoginError.style.display = 'block';
+              adminLoginError.classList.remove('hidden');
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
